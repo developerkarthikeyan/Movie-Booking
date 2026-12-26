@@ -8,10 +8,6 @@ namespace movie_booking.Controllers
     public class MovieController : ControllerBase
     {
 
-        [HttpGet]
-        public string test()
-        {
-            return "test";
-        }
+
     }
 }
