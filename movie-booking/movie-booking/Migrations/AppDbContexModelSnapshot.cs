@@ -153,15 +153,12 @@ namespace movie_booking.Migrations
                     b.Property<int>("LocationId")
                         .HasColumnType("int");
 
-                    b.Property<int>("LocationsLocationId")
-                        .HasColumnType("int");
-
                     b.Property<int>("MovieId")
                         .HasColumnType("int");
 
                     b.HasKey("MovieLoactionId");
 
-                    b.HasIndex("LocationsLocationId");
+                    b.HasIndex("LocationId");
 
                     b.HasIndex("MovieId");
 
@@ -276,16 +273,13 @@ namespace movie_booking.Migrations
                     b.Property<int>("LocationId")
                         .HasColumnType("int");
 
-                    b.Property<int>("LocationsLocationId")
-                        .HasColumnType("int");
-
                     b.Property<string>("TheaterName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TheaterId");
 
-                    b.HasIndex("LocationsLocationId");
+                    b.HasIndex("LocationId");
 
                     b.ToTable("Theatres");
                 });
@@ -379,8 +373,8 @@ namespace movie_booking.Migrations
             modelBuilder.Entity("movie_booking.Models.MovieLoactions", b =>
                 {
                     b.HasOne("movie_booking.Models.Locations", "Locations")
-                        .WithMany("MovieLoactions")
-                        .HasForeignKey("LocationsLocationId")
+                        .WithMany("MovieLocationId")
+                        .HasForeignKey("LocationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -457,19 +451,19 @@ namespace movie_booking.Migrations
 
             modelBuilder.Entity("movie_booking.Models.Theater", b =>
                 {
-                    b.HasOne("movie_booking.Models.Locations", "Locations")
+                    b.HasOne("movie_booking.Models.Locations", "Location")
                         .WithMany("Theaters")
-                        .HasForeignKey("LocationsLocationId")
+                        .HasForeignKey("LocationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Locations");
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("movie_booking.Models.UserSeatBook", b =>
                 {
                     b.HasOne("movie_booking.Models.BookingDetails", "BookingDetails")
-                        .WithMany()
+                        .WithMany("UserSeatBookings")
                         .HasForeignKey("BookingDetailsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -485,9 +479,14 @@ namespace movie_booking.Migrations
                     b.Navigation("Seat");
                 });
 
+            modelBuilder.Entity("movie_booking.Models.BookingDetails", b =>
+                {
+                    b.Navigation("UserSeatBookings");
+                });
+
             modelBuilder.Entity("movie_booking.Models.Locations", b =>
                 {
-                    b.Navigation("MovieLoactions");
+                    b.Navigation("MovieLocationId");
 
                     b.Navigation("Theaters");
                 });

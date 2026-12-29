@@ -17,6 +17,10 @@ builder.Services.AddDbContext<AppDbContex>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 builder.Services.AddScoped<IMovieInterface, MovieServce>();
+builder.Services.AddScoped<ISeatBookService, SeatBookService>();
+builder.Services.AddScoped<ISeatService, SeatServeService>();
+builder.Services.AddScoped<IuserService, UserServices>();
+
 
 var app = builder.Build();
 

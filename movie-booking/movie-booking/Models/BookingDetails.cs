@@ -14,6 +14,7 @@ namespace movie_booking.Models
 
        public int UserId { get; set; }
         public User User { get; set; }
+        public List<UserSeatBook> UserSeatBookings { get; set; }
 
     }
 }

@@ -12,8 +12,8 @@ using movie_booking.Data;
 namespace movie_booking.Migrations
 {
     [DbContext(typeof(AppDbContex))]
-    [Migration("20261228121040_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261229133107_CheckRelationship")]
+    partial class CheckRelationship
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -72,6 +72,23 @@ namespace movie_booking.Migrations
                     b.ToTable("BookingDetails");
                 });
 
+            modelBuilder.Entity("movie_booking.Models.Locations", b =>
+                {
+                    b.Property<int>("LocationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LocationId"));
+
+                    b.Property<string>("LocationName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("LocationId");
+
+                    b.ToTable("Locations");
+                });
+
             modelBuilder.Entity("movie_booking.Models.Movie", b =>
                 {
                     b.Property<int>("MovieId")
@@ -126,6 +143,29 @@ namespace movie_booking.Migrations
                     b.HasIndex("MovieId");
 
                     b.ToTable("MovieActors");
+                });
+
+            modelBuilder.Entity("movie_booking.Models.MovieLoactions", b =>
+                {
+                    b.Property<int>("MovieLoactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovieLoactionId"));
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MovieLoactionId");
+
+                    b.HasIndex("LocationId");
+
+                    b.HasIndex("MovieId");
+
+                    b.ToTable("MovieLoactions");
                 });
 
             modelBuilder.Entity("movie_booking.Models.Screen", b =>
@@ -233,15 +273,19 @@ namespace movie_booking.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TheaterId"));
 
-                    b.Property<string>("TheaterLocation")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LocationsLocationId")
+                        .HasColumnType("int");
 
                     b.Property<string>("TheaterName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TheaterId");
+
+                    b.HasIndex("LocationsLocationId");
 
                     b.ToTable("Theatres");
                 });
@@ -332,6 +376,25 @@ namespace movie_booking.Migrations
                     b.Navigation("Movie");
                 });
 
+            modelBuilder.Entity("movie_booking.Models.MovieLoactions", b =>
+                {
+                    b.HasOne("movie_booking.Models.Locations", "Locations")
+                        .WithMany("MovieLoactions")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("movie_booking.Models.Movie", "Movie")
+                        .WithMany()
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Locations");
+
+                    b.Navigation("Movie");
+                });
+
             modelBuilder.Entity("movie_booking.Models.Screen", b =>
                 {
                     b.HasOne("movie_booking.Models.Theater", "Theater")
@@ -392,10 +455,21 @@ namespace movie_booking.Migrations
                     b.Navigation("Screen");
                 });
 
+            modelBuilder.Entity("movie_booking.Models.Theater", b =>
+                {
+                    b.HasOne("movie_booking.Models.Locations", "Locations")
+                        .WithMany("Theaters")
+                        .HasForeignKey("LocationsLocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Locations");
+                });
+
             modelBuilder.Entity("movie_booking.Models.UserSeatBook", b =>
                 {
                     b.HasOne("movie_booking.Models.BookingDetails", "BookingDetails")
-                        .WithMany()
+                        .WithMany("UserSeatBookings")
                         .HasForeignKey("BookingDetailsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -409,6 +483,18 @@ namespace movie_booking.Migrations
                     b.Navigation("BookingDetails");
 
                     b.Navigation("Seat");
+                });
+
+            modelBuilder.Entity("movie_booking.Models.BookingDetails", b =>
+                {
+                    b.Navigation("UserSeatBookings");
+                });
+
+            modelBuilder.Entity("movie_booking.Models.Locations", b =>
+                {
+                    b.Navigation("MovieLoactions");
+
+                    b.Navigation("Theaters");
                 });
 
             modelBuilder.Entity("movie_booking.Models.Screen", b =>

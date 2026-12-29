@@ -27,6 +27,19 @@ namespace movie_booking.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Locations",
+                columns: table => new
+                {
+                    LocationId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    LocationName = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Locations", x => x.LocationId);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Movies",
                 columns: table => new
                 {
@@ -44,20 +57,6 @@ namespace movie_booking.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Theatres",
-                columns: table => new
-                {
-                    TheaterId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    TheaterName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TheaterLocation = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Theatres", x => x.TheaterId);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Users",
                 columns: table => new
                 {
@@ -70,6 +69,27 @@ namespace movie_booking.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Users", x => x.UserId);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Theatres",
+                columns: table => new
+                {
+                    TheaterId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TheaterName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LocationId = table.Column<int>(type: "int", nullable: false),
+                    LocationsLocationId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Theatres", x => x.TheaterId);
+                    table.ForeignKey(
+                        name: "FK_Theatres_Locations_LocationsLocationId",
+                        column: x => x.LocationsLocationId,
+                        principalTable: "Locations",
+                        principalColumn: "LocationId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -92,6 +112,32 @@ namespace movie_booking.Migrations
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_MovieActors_Movies_MovieId",
+                        column: x => x.MovieId,
+                        principalTable: "Movies",
+                        principalColumn: "MovieId",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MovieLoactions",
+                columns: table => new
+                {
+                    MovieLoactionId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    MovieId = table.Column<int>(type: "int", nullable: false),
+                    LocationId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MovieLoactions", x => x.MovieLoactionId);
+                    table.ForeignKey(
+                        name: "FK_MovieLoactions_Locations_LocationId",
+                        column: x => x.LocationId,
+                        principalTable: "Locations",
+                        principalColumn: "LocationId",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_MovieLoactions_Movies_MovieId",
                         column: x => x.MovieId,
                         principalTable: "Movies",
                         principalColumn: "MovieId",
@@ -263,6 +309,16 @@ namespace movie_booking.Migrations
                 column: "MovieId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_MovieLoactions_LocationId",
+                table: "MovieLoactions",
+                column: "LocationId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_MovieLoactions_MovieId",
+                table: "MovieLoactions",
+                column: "MovieId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Screens_TheaterId",
                 table: "Screens",
                 column: "TheaterId");
@@ -294,6 +350,11 @@ namespace movie_booking.Migrations
                 column: "ScreenId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Theatres_LocationsLocationId",
+                table: "Theatres",
+                column: "LocationsLocationId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_UserSeatBooks_BookingDetailsId",
                 table: "UserSeatBooks",
                 column: "BookingDetailsId");
@@ -309,6 +370,9 @@ namespace movie_booking.Migrations
         {
             migrationBuilder.DropTable(
                 name: "MovieActors");
+
+            migrationBuilder.DropTable(
+                name: "MovieLoactions");
 
             migrationBuilder.DropTable(
                 name: "SeatBooks");
@@ -339,6 +403,9 @@ namespace movie_booking.Migrations
 
             migrationBuilder.DropTable(
                 name: "Theatres");
+
+            migrationBuilder.DropTable(
+                name: "Locations");
         }
     }
 }

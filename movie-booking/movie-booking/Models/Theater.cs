@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace movie_booking.Models
@@ -11,7 +11,7 @@ namespace movie_booking.Models
 
         public string TheaterName { get; set; }
 public int LocationId { get; set; }
-        public Locations Locations { get; set; }
+        public Locations Location { get; set; }
 
         public ICollection<Screen> Screens { get; set; }
 

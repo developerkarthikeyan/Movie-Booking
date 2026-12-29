@@ -11,7 +11,7 @@ namespace movie_booking.Models
 
         public string LocationName { get; set; }
 
-       public ICollection<MovieLoactions> MovieLoactions { get; set; }
+       public ICollection<MovieLoactions> MovieLocationId { get; set; }
         public ICollection<Theater> Theaters { get; set; }
 
     }

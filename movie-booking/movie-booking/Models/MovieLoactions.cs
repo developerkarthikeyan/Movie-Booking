@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace movie_booking.Models
@@ -11,6 +11,7 @@ namespace movie_booking.Models
         public int MovieId { get; set; }
         public int LocationId { get; set; }
         public Movie Movie { get; set; }
+        [ForeignKey(nameof(LocationId))]
         public Locations Locations { get; set; }
     }
 }
