@@ -5,7 +5,7 @@ namespace movie_booking.Services.Interfaces
 {
     public interface IMovieInterface
     {
-        Task<List<Shows>> GetAllShows(int MovieId);
+        Task<List<ShowsDto>> GetAllShows(int MovieId);
         Task<List<MovieDto>> GetallMovies(int id);
     }
 }

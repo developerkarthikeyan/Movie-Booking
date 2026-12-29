@@ -17,21 +17,35 @@ namespace movie_booking.Services
 
         public async Task<List<MovieDto>> GetallMovies(int id)
         {
-            return await db.MovieLoactions
-                           .Where(L => L.LocationId == id)
-                           .Select(L => new MovieDto
-                           {
-                               Id = L.Movie.MovieId,
-                               Name = L.Movie.MovieName,
-                               Language = L.Movie.Language,
-                               Poster = L.Movie.MoviePoster
-                           })
-                           .ToListAsync();
+
+            var result = await db.MovieLoactions
+ .Where(L => L.LocationId == id)
+ .Select(L => new MovieDto
+ {
+     Id = L.Movie.MovieId,
+     Name = L.Movie.MovieName,
+     Language = L.Movie.Language,
+     Poster = L.Movie.MoviePoster
+ })
+ .ToListAsync();                    // fetches only 4 columns
+            return result;
         }
 
-        public async Task<List<Shows>> GetAllShows(int MovieId)
+        public async Task<List<ShowsDto>> GetAllShows(int MovieId)
         {
-            return await db.Shows.Where(x => x.MovieId == MovieId).ToListAsync();
+
+            return await db.Shows.Where(M => M.MovieId == MovieId).Select(S=>new ShowsDto
+            {
+                ShowId = S.ShowId,
+                ShowTime = S.ShowDate,
+                ScreenId = S.ScreenId,
+                ScreenName = S.Screen.ScreenName,
+                TheaterId = S.Screen.Theater.TheaterId,
+                TheaterName = S.Screen.Theater.TheaterName
+               
+            }).ToListAsync();
+
+
         }
     }
 }
