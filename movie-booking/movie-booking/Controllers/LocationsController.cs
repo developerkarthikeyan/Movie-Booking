@@ -7,6 +7,8 @@ namespace movie_booking.Controllers
     [ApiController]
     public class LocationsController : ControllerBase
     {
+        
+        
         private readonly ILocationService locationService;
         
         public LocationsController(ILocationService locationService)
