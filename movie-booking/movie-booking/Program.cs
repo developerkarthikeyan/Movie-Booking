@@ -1,4 +1,4 @@
-﻿using movie_booking.Services;
+using movie_booking.Services;
 using movie_booking.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using movie_booking.Data;
@@ -20,6 +20,8 @@ builder.Services.AddScoped<IMovieInterface, MovieServce>();
 builder.Services.AddScoped<ISeatBookService, SeatBookService>();
 builder.Services.AddScoped<ISeatService, SeatServeService>();
 builder.Services.AddScoped<IuserService, UserServices>();
+builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 
 var app = builder.Build();

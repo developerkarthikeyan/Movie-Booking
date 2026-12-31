@@ -1,7 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using movie_booking.Data;
 using movie_booking.DTOs;
-using movie_booking.Models;
 using movie_booking.Services.Interfaces;
 
 namespace movie_booking.Services
@@ -15,37 +14,82 @@ namespace movie_booking.Services
             this.db = db;
         }
 
-        public async Task<List<MovieDto>> GetallMovies(int id)
+        public async Task<List<MovieDto>> GetallMovies(int locationId)
         {
-
-            var result = await db.MovieLoactions
- .Where(L => L.LocationId == id)
- .Select(L => new MovieDto
- {
-     Id = L.Movie.MovieId,
-     Name = L.Movie.MovieName,
-     Language = L.Movie.Language,
-     Poster = L.Movie.MoviePoster
- })
- .ToListAsync();                    // fetches only 4 columns
-            return result;
+            return await db.MovieLoactions
+                .Where(l => l.LocationId == locationId)
+                .Select(l => new MovieDto
+                {
+                    Id = l.Movie.MovieId,
+                    Name = l.Movie.MovieName,
+                    Language = l.Movie.Language,
+                    Poster = l.Movie.MoviePoster
+                })
+                .ToListAsync();
         }
 
-        public async Task<List<ShowsDto>> GetAllShows(int MovieId)
+        public async Task<MovieDetailsDto?> GetMovieById(int movieId)
         {
+            var movie = await db.Movies
+                .Where(m => m.MovieId == movieId)
+                .Select(m => new MovieDetailsDto
+                {
+                    Id = m.MovieId,
+                    Name = m.MovieName,
+                    Genre = m.genre,
+                    Poster = m.MoviePoster,
+                    Length = m.length,
+                    Language = m.Language
+                })
+                .FirstOrDefaultAsync();
 
-            return await db.Shows.Where(M => M.MovieId == MovieId).Select(S=>new ShowsDto
+            if (movie == null)
             {
-                ShowId = S.ShowId,
-                ShowTime = S.ShowDate,
-                ScreenId = S.ScreenId,
-                ScreenName = S.Screen.ScreenName,
-                TheaterId = S.Screen.Theater.TheaterId,
-                TheaterName = S.Screen.Theater.TheaterName
-               
-            }).ToListAsync();
+                return null;
+            }
 
+            movie.Actors = await db.MovieActors
+                .Where(ma => ma.MovieId == movieId)
+                .Select(ma => new ActorDto
+                {
+                    ActorId = ma.Actor.ActorId,
+                    ActorName = ma.Actor.ActorName,
+                    ActorImage = ma.Actor.ActorImage,
+                    ActorAge = ma.Actor.actorAge
+                })
+                .ToListAsync();
 
+            return movie;
+        }
+
+        public async Task<List<ShowsDto>> GetAllShows(int movieId, int? locationId = null, DateTime? date = null)
+        {
+            var query = db.Shows.Where(s => s.MovieId == movieId);
+
+            if (locationId.HasValue)
+            {
+                query = query.Where(s => s.Screen.Theater.LocationId == locationId.Value);
+            }
+
+            if (date.HasValue)
+            {
+                var start = date.Value.Date;
+                var end = start.AddDays(1);
+                query = query.Where(s => s.ShowDate >= start && s.ShowDate < end);
+            }
+
+            return await query
+                .OrderBy(s => s.ShowDate)
+                .Select(s => new ShowsDto
+                {
+                    ShowId = s.ShowId,
+                    ShowTime = s.ShowDate,
+                    ScreenId = s.ScreenId,
+                    ScreenName = s.Screen.ScreenName,
+                    TheaterId = s.Screen.Theater.TheaterId,
+                    TheaterName = s.Screen.Theater.TheaterName
+                })
+                .ToListAsync();
         }
     }
 }
