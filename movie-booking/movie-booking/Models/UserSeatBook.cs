@@ -8,7 +8,7 @@ namespace movie_booking.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-       public int SeatBookId { get; set; }
+       public int UserSeatBookId { get; set; }
         public int BookingDetailsId { get; set; }
 
         public BookingDetails BookingDetails { get; set; }
