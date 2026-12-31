@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using movie_booking.Data;
 using movie_booking.DTOs;
 using movie_booking.Services.Interfaces;
-
 namespace movie_booking.Services
 {
     public class SeatServeService : ISeatService
@@ -25,7 +24,11 @@ namespace movie_booking.Services
                     ShowId = d.ShowId,
                     IsBooked = d.IsBooked,
                     SeatId = d.SeatId,
-                    SeatNumber = d.Seat.SeatNumber
+                    SeatNumber = d.Seat.SeatNumber,
+                    SeatPrice = d.Show.ShowSeatPrices.Where(p => p.SeatId == d.SeatId)
+            .Select(p => p.SeatPrice)
+            .FirstOrDefault()
+
                 })
                 .ToListAsync();
         }

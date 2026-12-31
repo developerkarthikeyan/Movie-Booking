@@ -8,7 +8,7 @@ namespace movie_booking.Controllers
     public class LocationsController : ControllerBase
     {
         private readonly ILocationService locationService;
-
+        
         public LocationsController(ILocationService locationService)
         {
             this.locationService = locationService;

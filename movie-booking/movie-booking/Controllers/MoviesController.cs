@@ -27,7 +27,7 @@ namespace movie_booking.Controllers
 
         [HttpGet("{movieId:int}")]
         public async Task<IActionResult> GetById([FromRoute] int movieId)
-        {
+        { 
             var movie = await movieService.GetMovieById(movieId);
             if (movie == null)
             {

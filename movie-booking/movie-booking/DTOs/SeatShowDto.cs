@@ -7,5 +7,6 @@ namespace movie_booking.DTOs
         public bool IsBooked { get; set; }
         public int SeatId { get; set; }
         public string SeatNumber { get; set; } = string.Empty;
+        public int SeatPrice { get; set; }
     }
 }

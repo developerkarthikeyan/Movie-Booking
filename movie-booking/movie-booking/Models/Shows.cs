@@ -15,6 +15,6 @@ namespace movie_booking.Models
         public int ScreenId { get; set; }
         public Screen Screen { get; set; }
         public DateTime ShowDate { get; set; }
-
+        public ICollection<ShowSeatPrice> ShowSeatPrices { get; set; }
     }
 }
