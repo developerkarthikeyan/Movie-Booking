@@ -41,5 +41,7 @@ namespace movie_booking.Data
         public      DbSet<movie_booking.Models.Actor> Actors { get; set; }
         public DbSet<movie_booking.Models.Locations> Locations { get; set; }
         public DbSet<movie_booking.Models.MovieLoactions> MovieLoactions { get; set; }
+
+        public DbSet<movie_booking.Models.ShowSeatPrice> ShowSeatPrices { get; set; }
     }
 }
