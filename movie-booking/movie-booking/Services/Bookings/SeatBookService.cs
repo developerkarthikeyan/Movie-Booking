@@ -29,12 +29,14 @@ public class SeatBookService : ISeatBookService
             .ExecuteUpdateAsync(set => set.SetProperty(s => s.IsBooked, true));
 
         if (rows != ids.Count) return null;
-
+        int totalAmount = await db.ShowSeatPrices.Where(s => s.ShowId == dto.ShowId && ids.Contains(s.SeatId))
+            .SumAsync(s => s.SeatPrice);
         var booking = new BookingDetails
         {
             ShowId = dto.ShowId,
             UserId = dto.UserId > 0 ? dto.UserId : 1,
-            BookingDate = DateTime.UtcNow
+            BookingDate = DateTime.UtcNow,
+            TotalAmount = totalAmount
         };
         db.BookingDetails.Add(booking);
         await db.SaveChangesAsync();

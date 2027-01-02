@@ -62,34 +62,46 @@ namespace movie_booking.Services
             return movie;
         }
 
-        public async Task<List<ShowsDto>> GetAllShows(int movieId, int? locationId = null, DateTime? date = null)
+        public async Task<List<ShowsDto>> GetAllShows(int movieId, int theaterId, DateTime Date)
         {
-            var query = db.Shows.Where(s => s.MovieId == movieId);
 
-            if (locationId.HasValue)
+           return
+                    await db.Shows.Where(s => s.MovieId == movieId && s.Screen.Theater.TheaterId == theaterId && s.ShowDate.Date == Date.Date)
+            .Select(s => new ShowsDto
             {
-                query = query.Where(s => s.Screen.Theater.LocationId == locationId.Value);
-            }
+                ShowId = s.ShowId,
+                ShowTime = s.ShowDate,
+                ScreenId = s.ScreenId,
+                ScreenName = s.Screen.ScreenName,
+                TheaterId = s.Screen.Theater.TheaterId,
+                TheaterName = s.Screen.Theater.TheaterName
+            }).ToListAsync();
+            //var query = db.Shows.Where(s => s.MovieId == movieId);
 
-            if (date.HasValue)
-            {
-                var start = date.Value.Date;
-                var end = start.AddDays(1);
-                query = query.Where(s => s.ShowDate >= start && s.ShowDate < end);
-            }
+            //if (locationId.HasValue)
+            //{
+            //    query = query.Where(s => s.Screen.Theater.LocationId == locationId.Value);
+            //}
 
-            return await query
-                .OrderBy(s => s.ShowDate)
-                .Select(s => new ShowsDto
-                {
-                    ShowId = s.ShowId,
-                    ShowTime = s.ShowDate,
-                    ScreenId = s.ScreenId,
-                    ScreenName = s.Screen.ScreenName,
-                    TheaterId = s.Screen.Theater.TheaterId,
-                    TheaterName = s.Screen.Theater.TheaterName
-                })
-                .ToListAsync();
+            //if (date.HasValue)
+            //{
+            //    var start = date.Value.Date;
+            //    var end = start.AddDays(1);
+            //    query = query.Where(s => s.ShowDate >= start && s.ShowDate < end);
+            //}
+
+            //return await query
+            //    .OrderBy(s => s.ShowDate)
+            //    .Select(s => new ShowsDto
+            //    {
+            //        ShowId = s.ShowId,
+            //        ShowTime = s.ShowDate,
+            //        ScreenId = s.ScreenId,
+            //        ScreenName = s.Screen.ScreenName,
+            //        TheaterId = s.Screen.Theater.TheaterId,
+            //        TheaterName = s.Screen.Theater.TheaterName
+            //    })
+            //    .ToListAsync();
         }
     }
 }

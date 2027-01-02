@@ -19,15 +19,15 @@ namespace movie_booking.Controllers
         [HttpGet]
         public async Task<IActionResult> GetShows(
             [FromQuery] int movieId,
-            [FromQuery] int? locationId = null,
-            [FromQuery] DateTime? date = null)
+            [FromQuery] int theaterId,
+            [FromQuery] DateTime date)
         {
             if (movieId <= 0)
             {
                 return BadRequest("A valid movieId query parameter is required.");
             }
 
-            return Ok(await movieService.GetAllShows(movieId, locationId, date));
+            return Ok(await movieService.GetAllShows(movieId, theaterId, date));
         }
 
         [HttpGet("{showId:int}/seats")]

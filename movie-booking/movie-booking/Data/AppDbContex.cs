@@ -26,9 +26,17 @@ namespace movie_booking.Data
         .WithMany()
         .HasForeignKey(x => x.SeatId)
         .OnDelete(DeleteBehavior.NoAction);
+
+
+            modelBuilder.Entity<ShowSeatPrice>()
+              .HasOne(s => s.Seat)
+              .WithMany()
+              .HasForeignKey(s => s.SeatId)
+              .OnDelete(DeleteBehavior.NoAction);
         }
 
-      public  DbSet<movie_booking.Models.User> Users { get; set; }
+    
+        public  DbSet<movie_booking.Models.User> Users { get; set; }
         public  DbSet<movie_booking.Models.Shows> Shows { get; set; }
         public  DbSet<movie_booking.Models.Seat> Seats { get; set; }
         public  DbSet<movie_booking.Models.SeatBook> SeatBooks { get; set; }
